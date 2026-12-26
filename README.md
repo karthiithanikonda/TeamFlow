@@ -2,7 +2,7 @@
 
 Project management and real-time team collaboration for companies, in one web application.
 
-![Kanban board](docs/screenshots/board.png)
+![TeamFlow dashboard](docs/screenshots/dashboard.png)
 
 ## The problem
 
@@ -22,11 +22,11 @@ Teams often keep tasks in one app, chat in another, files in a third and reports
 - **Administration:** platform overview, organizations and accounts for the super admin.
 - Light and dark theme, and layouts for phone, tablet and desktop.
 
-| Dashboard | Analytics |
+| Analytics | Chat |
 | --- | --- |
-| ![Dashboard](docs/screenshots/dashboard.png) | ![Analytics](docs/screenshots/analytics.png) |
-| **Chat** | **Dark theme** |
-| ![Chat](docs/screenshots/chat.png) | ![Project in the dark theme](docs/screenshots/project-dark.png) |
+| ![Analytics](docs/screenshots/analytics.png) | ![Chat](docs/screenshots/chat.png) |
+
+![Project in the dark theme](docs/screenshots/project-dark.png)
 
 ## Technology
 
