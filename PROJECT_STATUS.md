@@ -34,8 +34,9 @@ Last update: 26 December 2026
 | Redis with BullMQ | Verified | The API ran with Redis and showed the queue as connected |
 | Sending emails through SMTP | Implemented | No mail account was connected |
 | Files on S3 | Implemented | No S3 storage was connected |
-| Docker and Docker Compose | Implemented | Built and started by GitHub Actions. See the Actions page for the current result |
-| Continuous integration | Implemented | See the Actions page for the current result |
+| Docker and Docker Compose | Verified | GitHub Actions built and started the whole setup, and the site and the API answered |
+| Continuous integration | Verified | The first run on GitHub Actions passed. See the Actions page for the current result |
+| Setup and start on Windows | Verified | Set up and started on a Windows laptop with a private database, and logged in |
 | Public deployment | Not started | Needs a decision about the hosting service |
 | Load test, outside security review | Not started | |
 
