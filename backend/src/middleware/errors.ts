@@ -31,7 +31,6 @@ function toAppError(error: unknown): AppError | null {
 }
 
 /** Single place that turns errors into responses. Unknown errors are logged in full and answered with no detail. */
-// eslint-disable-next-line @typescript-eslint/no-unused-vars -- Express recognises error handlers by their four parameters
 export const errorHandler: ErrorRequestHandler = (error, req, res, _next) => {
   const known = toAppError(error);
   if (!known) {

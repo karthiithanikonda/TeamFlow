@@ -1,3 +1,4 @@
+import 'dotenv/config';
 import { execSync } from 'node:child_process';
 
 /** Applies the real migrations to the test database, so the tests also prove that the migrations work. */
