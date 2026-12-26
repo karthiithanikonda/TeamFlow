@@ -14,7 +14,7 @@ async function openMail(page: Page, email: string, link: string) {
 }
 
 async function invite(admin: Page, email: string, role: string) {
-  await admin.goto('/settings/organization');
+  await admin.goto('/organization');
   await admin.getByRole('textbox', { name: 'Email' }).fill(email);
   await admin.getByRole('combobox', { name: 'Role', exact: true }).selectOption({ label: role });
   await admin.getByRole('button', { name: 'Send invitation' }).click();
@@ -87,6 +87,7 @@ test('a company goes from registration to finished work', async ({ browser }) =>
     const dialog = manager.getByRole('dialog');
     await dialog.getByLabel('Title').fill('Build the contact form');
     await dialog.getByLabel('Assignee').selectOption({ label: 'Dev Kumar' });
+    await dialog.getByLabel('Due date').fill(new Date(Date.now() + 3 * 86_400_000).toISOString().slice(0, 10));
     await dialog.getByLabel('Estimated hours').fill('6');
     await dialog.getByRole('button', { name: /task$/i }).click();
     await expect(manager.getByTestId('column-TODO').getByText('Build the contact form')).toBeVisible();

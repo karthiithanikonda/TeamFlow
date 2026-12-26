@@ -1,0 +1,15 @@
+**/node_modules
+**/dist
+**/dist-e2e
+**/.env
+**/.env.*
+!**/.env.example
+.git
+backend/src/generated
+backend/storage
+backend/tests
+e2e
+docs
+playwright-report
+test-results
+*.log

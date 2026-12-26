@@ -32,7 +32,7 @@ function Card({ task, dragging }: { task: BoardTask; dragging?: boolean }) {
       {task.blockedReason && <p className="line-clamp-2 text-[0.8125rem] text-danger">{task.blockedReason}</p>}
       {task.labels.length > 0 && <div className="flex flex-wrap gap-1">{task.labels.map((item) => <LabelChip key={item.id} label={item} />)}</div>}
       <div className="flex items-center gap-3 text-xs text-muted">
-        {task.dueDate && <span className={isOverdue(task) ? 'font-medium text-danger' : ''}>{formatDay(task.dueDate, { day: 'numeric', month: 'short' })}</span>}
+        {task.dueDate && <span className={isOverdue(task) ? 'font-medium whitespace-nowrap text-danger' : 'whitespace-nowrap'}>{formatDay(task.dueDate, { day: 'numeric', month: 'short' })}</span>}
         {task.subtaskCount > 0 && <span className="inline-flex items-center gap-1"><ListChecks className="size-3.5" aria-label="Subtasks" />{task.subtaskDone}/{task.subtaskCount}</span>}
         {task.commentCount > 0 && <span className="inline-flex items-center gap-1"><MessageSquare className="size-3.5" aria-label="Comments" />{task.commentCount}</span>}
         {task.attachmentCount > 0 && <span className="inline-flex items-center gap-1"><Paperclip className="size-3.5" aria-label="Files" />{task.attachmentCount}</span>}

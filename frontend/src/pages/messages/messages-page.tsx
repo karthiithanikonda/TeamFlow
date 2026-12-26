@@ -29,7 +29,7 @@ export function MessagesPage() {
   const open = useAction((userId: string) => api.post<{ id: string }>('/conversations/direct', { userId }), { refresh: ['conversations'], onSuccess: ({ id }) => { setWriting(false); void navigate(`/messages/${id}`); } });
   const current = query.data?.find(({ id }) => id === conversationId);
   return (
-    <div className="grid h-[calc(100dvh-7.5rem)] min-h-96 overflow-hidden rounded-xl border bg-surface md:grid-cols-[18rem_1fr]" key={org.id}>
+    <div className="grid h-[calc(100dvh-7.5rem)] min-h-96 grid-cols-1 overflow-hidden rounded-xl border bg-surface md:grid-cols-[18rem_minmax(0,1fr)]" key={org.id}>
       <div className={cn('flex min-h-0 flex-col border-r', conversationId && 'max-md:hidden')}>
         <header className="flex items-center justify-between border-b px-4 py-2.5">
           <h1 className="font-semibold">Messages</h1>

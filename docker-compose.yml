@@ -1,0 +1,58 @@
+# Copy .env.example to .env, fill in both values, then: docker compose up --build
+# TeamFlow opens at http://localhost:8080
+services:
+  app:
+    build:
+      context: .
+      # Adds the page /dev/inbox. The API behind it exists only while NODE_ENV is not production.
+      args: { VITE_DEV_INBOX: 'true' }
+    ports: ['${APP_PORT:-8080}:4000']
+    environment:
+      # For a real server set NODE_ENV=production, APP_URL=https://..., TRUST_PROXY=1 and an SMTP_URL.
+      NODE_ENV: ${NODE_ENV:-development}
+      APP_URL: ${APP_URL:-http://localhost:8080}
+      TRUST_PROXY: ${TRUST_PROXY:-0}
+      DATABASE_URL: postgresql://teamflow:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}@db:5432/teamflow
+      REDIS_URL: redis://redis:6379
+      SESSION_SECRET: ${SESSION_SECRET:?Set SESSION_SECRET in .env}
+      EMAIL_DRIVER: ${EMAIL_DRIVER:-console}
+      EMAIL_FROM: ${EMAIL_FROM:-TeamFlow <no-reply@example.com>}
+      SMTP_URL: ${SMTP_URL:-}
+      AI_BASE_URL: ${AI_BASE_URL:-}
+      AI_API_KEY: ${AI_API_KEY:-}
+      AI_MODEL: ${AI_MODEL:-}
+    volumes: ['files:/data/files']
+    depends_on:
+      db: { condition: service_healthy }
+      redis: { condition: service_healthy }
+    restart: unless-stopped
+
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: teamflow
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: teamflow
+    volumes: ['database:/var/lib/postgresql/data']
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U teamflow']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    command: ['redis-server', '--appendonly', 'yes', '--maxmemory-policy', 'noeviction']
+    volumes: ['redis:/data']
+    healthcheck:
+      test: ['CMD', 'redis-cli', 'ping']
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+volumes:
+  database:
+  redis:
+  files:

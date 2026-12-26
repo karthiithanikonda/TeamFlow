@@ -118,7 +118,7 @@ async function main() {
       ['Fix wrong totals in the cart', 'TODO', 'arjun', -1, 5, { priority: 'CRITICAL', labels: ['Bug'], sprint: true }],
       ['Write the regression test plan', 'TODO', 'sara', 6, 10, { labels: ['Testing'] }],
       ['Support chat for customers', 'TODO', null, null, null, {}],
-      ['Dark mode for the portal', 'TODO', 'arjun', 6, 18, { labels: ['Design'], priority: 'LOW' }],
+      ['Dark mode for the portal', 'TODO', 'arjun', 6, 26, { labels: ['Design'], priority: 'LOW' }],
       ['Download invoices as PDF', 'TODO', 'meera', 12, 10, { labels: ['API'] }],
     ],
     chat: [['priya', 'Good morning. The client wants to see the login page on Friday.'], ['arjun', 'It is in review now. I am continuing with the order history.'], ['meera', 'The status API will be ready tomorrow. Emails are blocked until we get the mail account.'], ['priya', 'Thanks. I will ask the client about the mail account today.']],

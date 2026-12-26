@@ -11,6 +11,7 @@ export default defineConfig({
   server: {
     port: 5173,
     strictPort: true,
+    watch: { ignored: ['**/dist-e2e/**'] },
     // The browser talks to one origin only, so the login cookie stays first-party.
     proxy: { '/api': api, '/socket.io': { target: api, ws: true } },
   },
