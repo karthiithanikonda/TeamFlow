@@ -41,9 +41,9 @@ Teams often keep tasks in one app, chat in another, files in a third and reports
 
 ## Start on Windows
 
-1. Install [Node.js](https://nodejs.org) 22.12 or newer and [PostgreSQL](https://www.postgresql.org/download/windows/) 15 or newer. Remember the PostgreSQL password you choose.
+1. Install [Node.js](https://nodejs.org) 22.12 or newer and [PostgreSQL](https://www.postgresql.org/download/windows/) 15 or newer. 
 2. Download this repository.
-3. Double-click `Start_TeamFlow.bat`. The first time it installs packages, asks for the PostgreSQL password, creates the database and adds demo data.
+3. Double-click `Start_TeamFlow.bat`. The first time it installs packages, creates a private database for TeamFlow and adds demo data. Other databases on the computer are not touched.
 4. Open <http://localhost:5173>.
 
 The same steps in PowerShell, or on macOS and Linux:

@@ -17,7 +17,8 @@ npm test
 npm run test:unit -w backend
 
 npx playwright install chromium
-$env:TEST_DATABASE_URL="postgresql://postgres:YOUR_PASSWORD@localhost:5432/teamflow_test"
+# Copy the value of TEST_DATABASE_URL from backend/.env
+$env:TEST_DATABASE_URL="postgresql://..."
 npm run test:e2e
 ```
 

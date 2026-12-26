@@ -10,7 +10,9 @@ npm run setup
 npm run dev
 ```
 
-`npm run setup` asks for the PostgreSQL password, creates the databases `teamflow` and `teamflow_test`, writes `backend/.env`, creates the tables and adds demo data. It keeps an existing `backend/.env`.
+`npm run setup` uses the installed PostgreSQL programs to create a private database server in the folder `.data`, on port 5433 or the next free one. It then creates the databases `teamflow` and `teamflow_test`, writes `backend/.env`, creates the tables and adds demo data. It keeps an existing `backend/.env`. `npm run dev` starts this server, and `npm run db:stop` stops it.
+
+To use the PostgreSQL server that already runs on your computer instead, run `npm run setup -- --existing-server`. It asks for the password of the user `postgres`.
 
 | Address | What |
 | --- | --- |
@@ -53,7 +55,8 @@ npm run dev
 
 | Message | Solution |
 | --- | --- |
-| PostgreSQL is not running | Open "Services" in Windows and start `postgresql-x64-...` |
+| PostgreSQL is not running | Only with `--existing-server`: open "Services" in Windows and start `postgresql-x64-...` |
+| The TeamFlow database did not start | Read `.data/postgres.log` |
 | password authentication failed | Correct the password in `DATABASE_URL` in `backend/.env` |
 | Port 5173 is already in use | Another program, or an older TeamFlow window, uses it. Close it |
 | EADDRINUSE 4000 | Set another `PORT` in `backend/.env`, and start with `$env:API_URL="http://localhost:4001"; npm run dev` |
