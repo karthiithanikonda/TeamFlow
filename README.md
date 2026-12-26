@@ -1,5 +1,7 @@
 # TeamFlow
 
+[![CI](https://github.com/karthiithanikonda/TeamFlow/actions/workflows/ci.yml/badge.svg)](https://github.com/karthiithanikonda/TeamFlow/actions)
+
 Project management and real-time team collaboration for companies, in one web application.
 
 ![TeamFlow dashboard](docs/screenshots/dashboard.png)
